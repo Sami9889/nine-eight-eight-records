@@ -85,6 +85,15 @@ header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4p
 .step b{font-size:18px;font-weight:800;color:#777;min-width:2em}
 .step h3{font-size:clamp(21px,2.4vw,30px);font-weight:800;letter-spacing:-.02em}
 .step p{color:#999;font-weight:500;font-size:17px;line-height:1.5;margin-top:6px;max-width:600px}
+.pricing{padding:10svh 26px;border-top:1px solid #222;max-width:980px}
+.pricing h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:2svh}
+.pricing .note{color:#999;font-size:17px;font-weight:500;line-height:1.5;max-width:600px;margin-bottom:4svh}
+.price{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid #2a2a2a}
+.price h3{font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.price p{color:#999;font-weight:500;font-size:16px;line-height:1.5;margin-top:5px;max-width:560px}
+.price .amount{font-size:clamp(20px,2.4vw,28px);font-weight:800;white-space:nowrap;text-align:right}
+.price.bundle{background:#fff;color:#000;padding:22px;margin-top:28px;border-top:none}
+.price.bundle p{color:#333}
 .formats{padding:10svh 26px;position:relative}
 .formats .disc{right:7vw;top:6svh;width:130px;height:130px}
 .formats div.word{font-size:clamp(46px,7.5vw,116px);font-weight:900;letter-spacing:-.045em;text-transform:uppercase;line-height:1.02;color:#4a4a4a;transition:color .3s}
@@ -100,13 +109,17 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media(max-width:700px){
- header{padding:16px 18px;font-size:15px}
- header nav a{margin-left:14px}
+ header{padding:16px 18px;font-size:14px}
+ header .brand{white-space:nowrap}
+ header nav a{margin-left:10px}
+ header nav a:nth-child(1),header nav a:nth-child(3){display:none}
  .opening .logoWrap{height:82svh;top:45%}
  .opening h1{font-size:11vw;padding:0 12px;bottom:3svh}
  .intro{padding:8svh 18px}
  .line{min-height:64svh;padding:8svh 18px}
- .steps,.formats,.contact{padding-left:18px;padding-right:18px}
+ .steps,.formats,.contact,.pricing{padding-left:18px;padding-right:18px}
+ .price{gap:14px}
+ .price.bundle{padding:18px}
  .step{gap:14px}
  .formats .disc,.opening .disc{display:none}
  footer{padding:20px 18px}
@@ -117,7 +130,7 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
 <canvas id="tunnel"></canvas>
 <header>
  <a class="brand" href="#top">Nine Eight Eight Records</a>
- <nav><a href="#services">Services</a><a href="#physical">Physical</a><a href="#contact">Contact</a></nav>
+ <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#physical">Physical</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="top">
  <div class="opening" id="opening">
@@ -185,6 +198,20 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
   <div class="step"><b>2</b><div><h3>Tell me what you need</h3><p>A website, distribution, a cover, marketing, physical copies, or whatever else you need.</p></div></div>
   <div class="step"><b>3</b><div><h3>We agree on a price</h3><p>We agree on the price before I start. It is not free. I will not overcharge you.</p></div></div>
   <div class="step"><b>4</b><div><h3>Your music goes out</h3><p>It goes on streaming. If you want vinyl, CD, cassette or merch, we get that made too.</p></div></div>
+ </section>
+ <section class="pricing reveal" id="pricing">
+  <h2>Pricing</h2>
+  <p class="note">Prices in Australian dollars. We agree on the price before I start. It is not free. I will not overcharge you.</p>
+  <div class="price"><div><h3>Distribution</h3><p>Your music on Spotify, Apple Music and Amazon Music.</p></div><div class="amount">$80 a year<br>per artist</div></div>
+  <div class="price"><div><h3>Artist website</h3><p>Your music, your links and your contact details in one place.</p></div><div class="amount">$500 to $800</div></div>
+  <div class="price"><div><h3>Cover design</h3><p>Cover art and graphic design by my cousin.</p></div><div class="amount">$150 to $250</div></div>
+  <div class="price"><div><h3>Mastering help</h3><p>Help getting your songs sounding right on streaming and vinyl.</p></div><div class="amount">$80 a song</div></div>
+  <div class="price"><div><h3>Playlist pitching</h3><p>I pitch your release to playlist curators. No one can promise a placement.</p></div><div class="amount">$80 a release</div></div>
+  <div class="price"><div><h3>Marketing and social media</h3><p>Social posts, release plans and pushing your music to the right people.</p></div><div class="amount">$200 a month</div></div>
+  <div class="price"><div><h3>Physical releases</h3><p>Vinyl, CD, cassette and merch, made for your release.</p></div><div class="amount">Cost plus 30%</div></div>
+  <div class="price"><div><h3>Music videos</h3><p>Help planning and making a music video for your release.</p></div><div class="amount">From $500</div></div>
+  <div class="price"><div><h3>Sync, radio, press, touring and legal</h3><p>Quoted per job, or a cut of what I land you.</p></div><div class="amount">Quote or 20%</div></div>
+  <div class="price bundle"><div><h3>Release pack</h3><p>Distribution for a year, cover design, playlist pitching and social posts for your release.</p></div><div class="amount">$299</div></div>
  </section>
  <div class="formats" id="physical">
   <div class="disc" aria-hidden="true"></div>
