@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Nine Eight Eight Records</title>
+<meta name="description" content="Privacy for Nine Eight Eight Records. What details are collected, why, and how to ask about them.">
+<meta name="author" content="Nine Eight Eight Records">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://988.sami-s.dev/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nine Eight Eight Records">
+<meta property="og:title" content="Privacy | Nine Eight Eight Records">
+<meta property="og:description" content="Privacy for Nine Eight Eight Records. What details are collected, why, and how to ask about them.">
+<meta property="og:locale" content="en_AU">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#000}
+body{font-family:Archivo,Arial,Helvetica,sans-serif;background:#000;color:#fff;overflow-x:hidden;line-height:1.4}
+a{color:#fff}
+::selection{background:#fff;color:#000}
+#tunnel{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3}
+header,main,footer{position:relative;z-index:2}
+header{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:18px 26px;font-size:16px}
+header .brand{font-weight:800;text-decoration:none;white-space:nowrap}
+header nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 22px;margin-left:auto}
+header nav a{color:#bbb;text-decoration:none;font-weight:600;white-space:nowrap}
+header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.opening{height:100svh;min-height:560px;position:relative;overflow:hidden}
+.opening .logoWrap{position:absolute;left:50%;top:47%;height:min(92svh,980px);max-width:96vw;transform:translate(-50%,-50%);will-change:opacity}
+.opening img{height:100%;width:auto;max-width:96vw;object-fit:contain;display:block;filter:grayscale(100%) contrast(1.2) brightness(.92)}
+.opening h1{position:absolute;left:0;right:0;bottom:3.5svh;text-align:center;font-size:clamp(30px,5.2vw,76px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:1;will-change:opacity}
+.intro{padding:10svh 26px;border-top:1px solid #222}
+.intro p{font-size:19px;color:#bbb;max-width:620px;line-height:1.55}
+.intro ul{margin:24px 0 0 20px;font-size:18px;line-height:1.9;color:#ddd}
+.intro ul a{color:#fff}
+.disc{position:absolute;border:1px solid #3a3a3a;border-radius:50%;background:#050505;animation:spin 22s linear infinite}
+.disc:before,.disc:after{content:"";position:absolute;border:1px solid #2b2b2b;border-radius:50%}
+.disc:before{inset:14%}
+.disc:after{inset:40%;background:#ddd;border:none}
+.disc.d1{width:150px;height:150px;right:5vw;top:8svh}
+@keyframes spin{to{transform:rotate(360deg)}}
+.line{min-height:72svh;display:flex;flex-direction:column;justify-content:center;padding:8svh 26px}
+.line h2{font-size:clamp(42px,6.5vw,96px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+.line p{margin-top:20px;font-size:19px;line-height:1.5;color:#aaa;font-weight:500;max-width:520px}
+.line.right{align-items:flex-end;text-align:right}
+.fill{color:#333}
+.steps{padding:10svh 26px;border-top:1px solid #222;max-width:980px}
+.steps h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:4svh}
+.step{display:flex;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid #2a2a2a}
+.step b{font-size:18px;font-weight:800;color:#777;min-width:2em}
+.step h3{font-size:clamp(21px,2.4vw,30px);font-weight:800;letter-spacing:-.02em}
+.step p{color:#999;font-weight:500;font-size:17px;line-height:1.5;margin-top:6px;max-width:600px}
+.pricing{padding:10svh 26px;border-top:1px solid #222;max-width:980px}
+.pricing h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:2svh}
+.pricing .note{color:#999;font-size:17px;font-weight:500;line-height:1.5;max-width:600px;margin-bottom:4svh}
+.price{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid #2a2a2a}
+.price h3{font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.price p{color:#999;font-weight:500;font-size:16px;line-height:1.5;margin-top:5px;max-width:560px}
+.price .amount{font-size:clamp(20px,2.4vw,28px);font-weight:800;white-space:nowrap;text-align:right}
+.price .period{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-top:5px}
+.price.bundle .period{color:#555}
+.price.bundle{background:#fff;color:#000;padding:22px;margin-top:28px;border-top:none}
+.price.bundle p{color:#333}
+.formats{padding:10svh 26px;position:relative}
+.formats .disc{right:7vw;top:6svh;width:130px;height:130px}
+.formats div.word{font-size:clamp(46px,7.5vw,116px);font-weight:900;letter-spacing:-.045em;text-transform:uppercase;line-height:1.02;color:#4a4a4a;transition:color .3s}
+.formats div.word:hover{color:#fff}
+.formats p{margin-top:24px;color:#999;font-size:17px;font-weight:500;max-width:520px;line-height:1.5}
+.contact{padding:10svh 26px;border-top:1px solid #222}
+.contact h2{font-size:clamp(34px,4.5vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.contact p{margin-top:18px;color:#aaa;font-size:18px;font-weight:500;line-height:1.5;max-width:540px}
+.contact a.mail{display:inline-block;margin-top:28px;font-size:clamp(21px,3vw,36px);font-weight:800;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:6px}
+.contact a.mail:hover{background:#fff;color:#000}
+
+.plain{padding:10svh 26px;border-top:1px solid #222;max-width:980px}
+.plain h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:24px}
+.plain h3{font-size:22px;font-weight:800;margin:28px 0 8px}
+.plain p,.plain li{color:#aaa;font-size:17px;font-weight:500;line-height:1.6;max-width:680px}
+.plain ul{margin:10px 0 0 20px}
+.plain a{color:#fff}
+form.submit{margin-top:28px;max-width:680px}
+form.submit label{display:block;font-weight:700;margin:20px 0 8px}
+form.submit input,form.submit textarea,form.submit select{width:100%;background:#0a0a0a;color:#fff;border:1px solid #444;padding:14px;font:inherit;font-size:17px;border-radius:0}
+form.submit textarea{min-height:130px;resize:vertical}
+form.submit fieldset{border:1px solid #333;padding:16px;margin-top:20px}
+form.submit legend{font-weight:700;padding:0 8px}
+form.submit .check{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0}
+form.submit .check input{width:auto}
+form.submit button{margin-top:26px;background:#fff;color:#000;border:0;padding:16px 28px;font:inherit;font-weight:900;cursor:pointer}
+form.submit button:hover{background:#ddd}
+.faq details{border-top:1px solid #2a2a2a;padding:18px 0}
+.faq summary{font-size:20px;font-weight:800;cursor:pointer}
+.faq p{margin-top:10px}
+@media(max-width:700px){.plain{padding-left:18px;padding-right:18px}}
+footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1px solid #222;line-height:1.6}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:700px){
+ header{padding:14px 16px;font-size:14px;gap:8px 14px}
+ header .brand{white-space:nowrap}
+ header nav{justify-content:flex-start;gap:6px 10px;margin-left:0;width:100%;font-size:13px}
+ .opening .logoWrap{height:82svh;top:45%}
+ .opening h1{font-size:11vw;padding:0 12px;bottom:3svh}
+ .intro{padding:8svh 18px}
+ .line{min-height:64svh;padding:8svh 18px}
+ .steps,.formats,.contact,.pricing{padding-left:18px;padding-right:18px}
+ .price{gap:14px}
+ .price.bundle{padding:18px}
+ .step{gap:14px}
+ .formats .disc,.opening .disc{display:none}
+ footer{padding:20px 18px}
+}
+header{position:relative}
+.plain{padding-top:6svh}
+.reveal{opacity:1;transform:none}
+.legalnav{padding:0 26px 10svh;max-width:980px}
+.legalnav a{display:block;font-size:22px;font-weight:800;padding:16px 0;border-top:1px solid #2a2a2a;text-decoration:none}
+.legalnav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.legalnav{padding-left:18px;padding-right:18px}}
+
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html">Nine Eight Eight Records</a>
+ <nav><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="index.html#physical">Physical</a><a href="index.html#submit">Submit</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+ <section class="plain" id="privacy">
+  <h2>Privacy</h2>
+  <p>If you email us or use the submission form, we collect your name, email, music link and the details you send so we can listen, reply and work out if it fits. The submission form opens your own email app. This site does not store form entries.</p>
+  <p style="margin-top:14px">If you become an artist with us, we keep contact, release and payment details needed to do the work, distribute your music and pay you. We may share the details needed with distributors, streaming services, printers and other suppliers who help deliver your release. We do not sell your details. We do not add you to a mailing list unless you ask.</p>
+  <p style="margin-top:14px">We keep records while we work with you and as long as tax and business records need to be kept. You can ask what details we hold about you, ask us to fix them, or ask us to delete details we no longer need. Email <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a>.</p>
+  <p style="margin-top:14px">Do not send passwords, bank logins or ID documents by email. If we ever need payment details, we will agree a safe way first.</p>
+  <h3 style="margin-top:22px">Cookies and analytics</h3>
+  <p style="margin-top:14px">This site does not set cookies and does not run analytics or advertising trackers. It does not store form entries. Your browser, email app, internet provider and the hosting or domain services used to deliver the site may still process basic technical information, like your IP address and browser type, to load the page and keep it secure. If we add analytics or cookies later, we will update this section first.</p>
+ </section>
+</main>
+<footer>© 2026 Nine Eight Eight Records, Melbourne, Australia. ABN 72 925 087 373. All rights reserved.<br>Terms are plain English general information, not legal advice.<br>Contact <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a>. <a href="index.html#submit">Submit music</a> · <a href="index.html#agreement">Agreement</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="accessibility.html">Accessibility</a> · <a href="legal.html">Legal</a> · <a href="index.html#faq">FAQ</a><br>Artist websites, distribution, cover design, marketing and social media, playlist pitching, radio and press, sync licensing, mastering help, music videos, tour booking, merch, legal and contracts, advances, artist development, publishing admin help, neighbouring rights help, sample clearance help, merch store setup, mailing list and fan club setup, short form content editing, brand deal pitching, ticketing help, remix commissions, feature verse connections, studio booking help, photography, vinyl, CD and cassette.</footer>
+</body>
+</html>
