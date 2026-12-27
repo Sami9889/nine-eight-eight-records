@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://988.sami-s.dev/sitemap.xml

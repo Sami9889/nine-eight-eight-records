@@ -1,18 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | Nine Eight Eight Records</title>
-<meta name="description" content="Privacy for Nine Eight Eight Records. What details are collected, why, and how to ask about them.">
+<meta name="description" content="How Nine Eight Eight Records handles artist details sent by email or the submission form, and how to ask about your information.">
 <meta name="author" content="Nine Eight Eight Records">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://988.sami-s.dev/privacy.html">
+<link rel="alternate" hreflang="en-AU" href="https://988.sami-s.dev/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://988.sami-s.dev/privacy.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nine Eight Eight Records">
 <meta property="og:title" content="Privacy | Nine Eight Eight Records">
-<meta property="og:description" content="Privacy for Nine Eight Eight Records. What details are collected, why, and how to ask about them.">
+<meta property="og:description" content="How Nine Eight Eight Records handles artist details sent by email or the submission form, and how to ask about your information.">
+<meta property="og:url" content="https://988.sami-s.dev/privacy.html">
+<meta property="og:image" content="https://988.sami-s.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nine Eight Eight Records 988 logo">
 <meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy | Nine Eight Eight Records">
+<meta name="twitter:description" content="How Nine Eight Eight Records handles artist details sent by email or the submission form, and how to ask about your information.">
+<meta name="twitter:image" content="https://988.sami-s.dev/og-image.jpg">
+<meta name="twitter:image:alt" content="Nine Eight Eight Records 988 logo">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://988.sami-s.dev/#organization",
+   "name": "Nine Eight Eight Records",
+   "alternateName": "988 Records",
+   "url": "https://988.sami-s.dev/",
+   "logo": "https://988.sami-s.dev/og-image.jpg",
+   "image": "https://988.sami-s.dev/og-image.jpg",
+   "email": "hello@sami-s.dev",
+   "description": "Melbourne record label for small artists.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Melbourne",
+    "addressRegion": "VIC",
+    "addressCountry": "AU"
+   },
+   "identifier": {
+    "@type": "PropertyValue",
+    "name": "ABN",
+    "value": "72 925 087 373"
+   },
+   "areaServed": "AU",
+   "founder": {
+    "@type": "Person",
+    "name": "Samrath Singh"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://988.sami-s.dev/#website",
+   "url": "https://988.sami-s.dev/",
+   "name": "Nine Eight Eight Records",
+   "inLanguage": "en-AU",
+   "publisher": {
+    "@id": "https://988.sami-s.dev/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://988.sami-s.dev/privacy.html#webpage",
+   "url": "https://988.sami-s.dev/privacy.html",
+   "name": "Privacy | Nine Eight Eight Records",
+   "description": "How Nine Eight Eight Records handles artist details sent by email or the submission form, and how to ask about your information.",
+   "inLanguage": "en-AU",
+   "isPartOf": {
+    "@id": "https://988.sami-s.dev/#website"
+   },
+   "about": {
+    "@id": "https://988.sami-s.dev/#organization"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://988.sami-s.dev/og-image.jpg",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://988.sami-s.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Privacy",
+     "item": "https://988.sami-s.dev/privacy.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:#000}
@@ -74,7 +170,7 @@ header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4p
 .contact a.mail:hover{background:#fff;color:#000}
 
 .plain{padding:10svh 26px;border-top:1px solid #222;max-width:980px}
-.plain h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:24px}
+.plain h1,.plain h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:24px}
 .plain h3{font-size:22px;font-weight:800;margin:28px 0 8px}
 .plain p,.plain li{color:#aaa;font-size:17px;font-weight:500;line-height:1.6;max-width:680px}
 .plain ul{margin:10px 0 0 20px}
@@ -129,7 +225,7 @@ header{position:relative}
 </header>
 <main>
  <section class="plain" id="privacy">
-  <h2>Privacy</h2>
+  <h1>Privacy</h1>
   <p>If you email us or use the submission form, we collect your name, email, music link and the details you send so we can listen, reply and work out if it fits. The submission form opens your own email app. This site does not store form entries.</p>
   <p style="margin-top:14px">If you become an artist with us, we keep contact, release and payment details needed to do the work, distribute your music and pay you. We may share the details needed with distributors, streaming services, printers and other suppliers who help deliver your release. We do not sell your details. We do not add you to a mailing list unless you ask.</p>
   <p style="margin-top:14px">We keep records while we work with you and as long as tax and business records need to be kept. You can ask what details we hold about you, ask us to fix them, or ask us to delete details we no longer need. Email <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a>.</p>
