@@ -33,7 +33,7 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "Organization",
+   "@type": ["Organization", "ProfessionalService"],
    "@id": "https://988.sami-s.dev/#organization",
    "name": "Nine Eight Eight Records",
    "alternateName": "988 Records",
@@ -41,7 +41,12 @@
    "logo": "https://988.sami-s.dev/og-image.jpg",
    "image": "https://988.sami-s.dev/og-image.jpg",
    "email": "hello@sami-s.dev",
-   "description": "Melbourne record label for small artists.",
+   "description": "Independent record label in Melbourne, Australia for small artists. Music distribution, artist websites, cover design, marketing and physical releases. Artists keep their music.",
+   "slogan": "You keep your music.",
+   "priceRange": "$$",
+   "currenciesAccepted": "AUD",
+   "knowsAbout": ["record label", "music distribution", "artist websites", "cover design", "playlist pitching", "publishing admin", "vinyl, CD and cassette releases"],
+   "contactPoint": {"@type": "ContactPoint", "email": "hello@sami-s.dev", "contactType": "artist submissions", "areaServed": "AU", "availableLanguage": "en-AU"},
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Melbourne",
@@ -53,7 +58,7 @@
     "name": "ABN",
     "value": "72 925 087 373"
    },
-   "areaServed": "AU",
+   "areaServed": [{"@type": "City", "name": "Melbourne"}, {"@type": "Country", "name": "Australia"}],
    "founder": {
     "@type": "Person",
     "name": "Samrath Singh"
@@ -64,6 +69,7 @@
    "@id": "https://988.sami-s.dev/#website",
    "url": "https://988.sami-s.dev/",
    "name": "Nine Eight Eight Records",
+   "alternateName": "988 Records",
    "inLanguage": "en-AU",
    "publisher": {
     "@id": "https://988.sami-s.dev/#organization"
