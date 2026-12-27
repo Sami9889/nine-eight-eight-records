@@ -106,6 +106,27 @@ header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4p
 .contact p{margin-top:18px;color:#aaa;font-size:18px;font-weight:500;line-height:1.5;max-width:540px}
 .contact a.mail{display:inline-block;margin-top:28px;font-size:clamp(21px,3vw,36px);font-weight:800;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:6px}
 .contact a.mail:hover{background:#fff;color:#000}
+
+.plain{padding:10svh 26px;border-top:1px solid #222;max-width:980px}
+.plain h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.03em;margin-bottom:24px}
+.plain h3{font-size:22px;font-weight:800;margin:28px 0 8px}
+.plain p,.plain li{color:#aaa;font-size:17px;font-weight:500;line-height:1.6;max-width:680px}
+.plain ul{margin:10px 0 0 20px}
+.plain a{color:#fff}
+form.submit{margin-top:28px;max-width:680px}
+form.submit label{display:block;font-weight:700;margin:20px 0 8px}
+form.submit input,form.submit textarea,form.submit select{width:100%;background:#0a0a0a;color:#fff;border:1px solid #444;padding:14px;font:inherit;font-size:17px;border-radius:0}
+form.submit textarea{min-height:130px;resize:vertical}
+form.submit fieldset{border:1px solid #333;padding:16px;margin-top:20px}
+form.submit legend{font-weight:700;padding:0 8px}
+form.submit .check{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0}
+form.submit .check input{width:auto}
+form.submit button{margin-top:26px;background:#fff;color:#000;border:0;padding:16px 28px;font:inherit;font-weight:900;cursor:pointer}
+form.submit button:hover{background:#ddd}
+.faq details{border-top:1px solid #2a2a2a;padding:18px 0}
+.faq summary{font-size:20px;font-weight:800;cursor:pointer}
+.faq p{margin-top:10px}
+@media(max-width:700px){.plain{padding-left:18px;padding-right:18px}}
 footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1px solid #222;line-height:1.6}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -127,12 +148,13 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
  footer{padding:20px 18px}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I keep my music?","acceptedAnswer":{"@type":"Answer","text":"Yes. You own your songs and recordings."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"No. Prices are agreed before work starts."}},{"@type":"Question","name":"Can you promise playlist placement?","acceptedAnswer":{"@type":"Answer","text":"No. We can pitch properly, no one honest can promise a playlist spot."}}]}</script>
 </head>
 <body>
 <canvas id="tunnel"></canvas>
 <header>
  <a class="brand" href="#top">Nine Eight Eight Records</a>
- <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#physical">Physical</a><a href="#contact">Contact</a></nav>
+ <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#physical">Physical</a><a href="#submit">Submit</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="top">
  <div class="opening" id="opening">
@@ -223,6 +245,80 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
   <div class="word reveal">Merch</div>
   <p>If you want physical copies, we can get them made.</p>
  </div>
+
+ <section class="plain reveal" id="submit">
+  <h2>Send us your music</h2>
+  <p>Small artists only. Send a link to your best song. Tell me what you need. I will reply if it fits. Sending this does not sign you to anything.</p>
+  <form class="submit" action="mailto:hello@sami-s.dev" method="post" enctype="text/plain">
+   <label for="artist-name">Artist name</label>
+   <input id="artist-name" name="Artist name" required autocomplete="name">
+   <label for="artist-email">Email</label>
+   <input id="artist-email" name="Email" type="email" required autocomplete="email">
+   <label for="music-link">Link to your music</label>
+   <input id="music-link" name="Music link" type="url" required placeholder="https://">
+   <fieldset>
+    <legend>What do you need?</legend>
+    <label class="check"><input type="checkbox" name="Services" value="Distribution"> Distribution</label>
+    <label class="check"><input type="checkbox" name="Services" value="Artist website"> Artist website</label>
+    <label class="check"><input type="checkbox" name="Services" value="Cover design"> Cover design</label>
+    <label class="check"><input type="checkbox" name="Services" value="Marketing and social media"> Marketing and social media</label>
+    <label class="check"><input type="checkbox" name="Services" value="Playlist pitching"> Playlist pitching</label>
+    <label class="check"><input type="checkbox" name="Services" value="Physical releases"> Vinyl, CD, cassette or merch</label>
+    <label class="check"><input type="checkbox" name="Services" value="Release pack"> Release pack, $299 one time</label>
+    <label class="check"><input type="checkbox" name="Services" value="Not sure"> Not sure yet</label>
+   </fieldset>
+   <label for="artist-message">Anything else</label>
+   <textarea id="artist-message" name="Message" placeholder="Where are you based? When do you want to release?"></textarea>
+   <button type="submit">Send by email</button>
+   <p style="margin-top:14px">This opens your email app with the form filled in. If that does not work, email <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a> yourself with the same details.</p>
+  </form>
+ </section>
+ <section class="plain reveal" id="agreement">
+  <h2>How the deal works</h2>
+  <p>Plain English summary. The full agreement is agreed in writing before work starts.</p>
+  <ul>
+   <li>Your music stays yours. We do not take ownership of your songs or recordings.</li>
+   <li>Prices are agreed before work starts. No work starts until the price is agreed.</li>
+   <li>Distribution is $80 a year per artist unless agreed otherwise.</li>
+   <li>Streaming money goes to you, minus distributor fees. If we collect money for you, we show you the numbers.</li>
+   <li>Sync or licensing deals we land for you are 20 percent to us and 80 percent to you, unless agreed otherwise in writing.</li>
+   <li>Your music must be yours to release. Samples and covers must be cleared.</li>
+   <li>Either side can end it with 30 days written notice. Paid work gets finished, or the part not done gets refunded.</li>
+  </ul>
+  <p style="margin-top:18px">Read the full terms below. Get your own legal advice if you want it.</p>
+ </section>
+ <section class="plain reveal" id="apra">
+  <h2>APRA AMCOS</h2>
+  <p>If you write your own songs, look at joining APRA AMCOS. They collect money when your songs are played on radio, TV, live and in public places in Australia. Distribution gets your recording on streaming. APRA AMCOS is about the songwriting side. They are not the same thing.</p>
+  <p style="margin-top:14px">We can help you work out if you need it. Joining is your choice and your account stays yours.</p>
+ </section>
+ <section class="plain faq reveal" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Do I keep my music?</summary><p>Yes. You own your songs and recordings. We only get permission to distribute and promote what you send us for the services you pay for.</p></details>
+  <details><summary>Is it free?</summary><p>No. It is not free and I will not overcharge you. Prices are on this page and agreed before work starts.</p></details>
+  <details><summary>Can you promise playlist placement?</summary><p>No. I can pitch your release properly. No one honest can promise a playlist spot.</p></details>
+  <details><summary>How long does distribution take?</summary><p>Send your music early. Streaming services need time to check and schedule a release. We will agree on a release date before anything is sent.</p></details>
+  <details><summary>What if I already have a distributor?</summary><p>Tell me first. Do not release the same recording through two distributors at once. We can work out the clean way to move or just help with other services.</p></details>
+  <details><summary>Can I leave?</summary><p>Yes. Either side can end it with 30 days written notice. Music already released stays up until the end of the paid distribution year, then you can move it or renew.</p></details>
+  <details><summary>Do you do advances?</summary><p>Maybe, for the right release. We talk first and agree in writing. No advance is promised on this page.</p></details>
+ </section>
+ <section class="plain reveal" id="terms">
+  <h2>Terms</h2>
+  <h3>Services and prices</h3>
+  <p>We provide the services agreed in writing before work starts. Prices are in Australian dollars. Distribution is $80 a year per artist unless agreed otherwise. Other services are charged at the prices on this site or a written quote.</p>
+  <h3>Your music</h3>
+  <p>You own your music. You give us permission to distribute and promote the music you send us for the services you pay for. You promise the music is yours to release and samples and covers are cleared unless we agree in writing to help clear them.</p>
+  <h3>Money</h3>
+  <p>Streaming money goes to you, minus distributor fees. If we collect money for you, we will show you the numbers and pay you your share. Sync, licensing or other deals we land for you are 20 percent to us and 80 percent to you, unless agreed otherwise in writing.</p>
+  <h3>Ending it</h3>
+  <p>Either side can end this with 30 days written notice. Work already paid for gets finished or refunded for the part not done.</p>
+ </section>
+ <section class="plain reveal" id="privacy">
+  <h2>Privacy</h2>
+  <p>If you email us or use the submission form, we use your name, email and music link to listen and reply. We do not sell your details. We do not add you to a mailing list unless you ask.</p>
+  <p style="margin-top:14px">The submission form opens your own email app. This site does not store form entries. If you become an artist with us, we keep the contact and release details needed to do the work and pay you.</p>
+  <p style="margin-top:14px">Questions about your details: <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a></p>
+ </section>
  <div class="contact reveal" id="contact">
   <h2>Contact</h2>
   <p>Email me a link to your music. Tell me what you need. I will reply if it fits.</p>
@@ -230,7 +326,7 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
   <p>ABN 72 925 087 373</p>
  </div>
 </main>
-<footer>Nine Eight Eight Records, Melbourne, Australia. ABN 72 925 087 373.<br>Artist websites, distribution, cover design, marketing and social media, playlist pitching, radio and press, sync licensing, mastering help, music videos, tour booking, merch, legal and contracts, advances, artist development, vinyl, CD and cassette.</footer>
+<footer>Nine Eight Eight Records, Melbourne, Australia. ABN 72 925 087 373.<br>Contact <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a>. <a href="#submit">Submit music</a> · <a href="#agreement">Agreement</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#faq">FAQ</a><br>Artist websites, distribution, cover design, marketing and social media, playlist pitching, radio and press, sync licensing, mastering help, music videos, tour booking, merch, legal and contracts, advances, artist development, vinyl, CD and cassette.</footer>
 <script>
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cv=document.getElementById('tunnel'),ctx=cv.getContext('2d'),mx=.5,my=.5,tx=.5,ty=.5;
