@@ -568,7 +568,7 @@ footer{padding:22px 26px;color:#777;font-weight:500;font-size:15px;border-top:1p
   <div class="step"><b>2</b><div><h3>Distribution</h3><p>Your music on Spotify, Apple Music and Amazon Music.</p></div></div>
   <div class="step"><b>3</b><div><h3>Cover art and graphic design</h3><p>My cousin does the cover art and graphic design. He loves music.</p></div></div>
   <div class="step"><b>4</b><div><h3>Physical releases</h3><p>Vinyl, CD, cassette and merch, made for your release.</p></div></div>
-  <p style="margin-top:28px"><a href="/services" style="font-size:21px;font-weight:800;text-decoration:underline;text-underline-offset:6px">See all 27 artist services and prices</a></p>
+  <p style="margin-top:28px"><a href="/services" style="font-size:21px;font-weight:800;text-decoration:underline;text-underline-offset:6px">See all 57 artist services and prices</a></p>
  </section>
  <section class="steps reveal" id="how">
   <h2>How it works</h2>
@@ -745,14 +745,14 @@ addEventListener('load',function(){
 onScroll();
 </script>
 
-<!-- Currency switcher preview. Prices on this site are AUD. Other currencies are approximate only. -->
+<!-- Currency switcher. Prices on this site are AUD. Other currencies are approximate only. -->
 <style>
 .currency-switcher{font-family:Archivo,Arial,Helvetica,sans-serif;color:#fff;display:flex;align-items:center;gap:9px;flex:0 0 auto}
 .currency-switcher>span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#888}
 .currency-switcher select{appearance:none;-webkit-appearance:none;font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;line-height:1;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;color:#fff;border:1px solid #444;border-radius:0;padding:9px 30px 9px 11px;cursor:pointer}
 .currency-switcher select:hover{border-color:#888}
 .currency-switcher select:focus{outline:1px solid #fff;outline-offset:2px;border-color:#fff}
-.currency-note{font-family:Archivo,Arial,Helvetica,sans-serif;font-size:12px;font-weight:500;line-height:1.45;color:#888;text-align:right;flex:1 0 100%;margin:0}
+.currency-note{font-family:Archivo,Arial,Helvetica,sans-serif;font-size:13px;font-weight:500;line-height:1.45;color:#888;text-align:left;margin:10px 0 0;max-width:620px}
 @media (max-width:700px){
  header{padding:16px 18px;gap:12px 14px}
  header .brand{order:1;font-size:15px}
@@ -760,7 +760,6 @@ onScroll();
  .currency-switcher>span{display:none}
  .currency-switcher select{font-size:13px;padding:8px 28px 8px 10px;background-position:right 9px center}
  header nav{order:3;flex:1 0 100%;justify-content:flex-start;gap:8px 12px;margin-left:0;font-size:13px}
- .currency-note{order:4;text-align:left}
 }
 </style>
 <script>
@@ -809,8 +808,9 @@ onScroll();
   if(header)header.appendChild(wrap);
   var note=document.createElement('p');
   note.className='currency-note';
-  note.textContent='Prices in AUD. Other currencies are approximate, converted at live rates.';
-  if(header)header.appendChild(note);
+  note.textContent='Prices in AUD. Other currencies are approximate.';
+  var noteTarget=document.querySelector('#pricing .note');
+  if(noteTarget){if(noteTarget.classList.contains('note'))noteTarget.after(note);else noteTarget.appendChild(note);}
   var select=wrap.querySelector('select');
   function apply(cur){
     if(!RATES[cur])cur='AUD';
@@ -833,7 +833,6 @@ onScroll();
         if(typeof d.rates[c]==='number'&&d.rates[c]>0)RATES[c]=d.rates[c];
       });
       apply(select.value);
-      if(d.date)note.textContent='Prices in AUD. Other currencies are approximate, converted at live rates ('+d.date+').';
     })
     .catch(function(){/* keep fallback rates */});
 })();
