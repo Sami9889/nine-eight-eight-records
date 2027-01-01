@@ -453,7 +453,91 @@ header{position:relative}
    <p>Distribution for a year, cover design, playlist pitching, social posts, and publishing admin and neighbouring rights help free for the first year. $299, one time.</p>
    <p style="margin-top:14px"><a href="/#submit">Send us your music</a> or email <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a>.</p>
   </section>
+<p style="font-family:Arial,sans-serif;font-size:14px;color:#555;margin:24px auto;max-width:900px;padding:0 20px">Bank transfer fees may apply.</p>
 </main>
 <footer>© 2026 Nine Eight Eight Records, Melbourne, Australia. ABN 72 925 087 373. All rights reserved.<br>Terms are plain English general information, not legal advice.<br>Contact <a href="mailto:hello@sami-s.dev">hello@sami-s.dev</a>. <a href="/services">Services</a> · <a href="/#submit">Submit music</a> · <a href="/#agreement">Agreement</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a> · <a href="/legal">Legal</a> · <a href="/#faq">FAQ</a></footer>
+
+<!-- Currency switcher preview. Prices on this site are AUD. Other currencies are approximate only. -->
+<style>
+.currency-switcher{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#fff;display:flex;align-items:center;gap:8px}
+.currency-switcher select{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#fff;color:#000;border:1px solid #999;padding:4px 6px}
+.currency-note{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#ccc;text-align:center;padding:8px 16px;position:relative;z-index:2}
+</style>
+<script>
+(function(){
+  // Fallback rates only, 1 AUD = , checked 1 Jan 2027, used if the live rate check fails.
+  // Live rates are fetched at page load. AUD is the actual price charged.
+  var RATES={AUD:1,USD:0.648,EUR:0.613,GBP:0.511,NZD:1.214,CAD:0.936};
+  var SYMBOLS={AUD:'$',USD:'US$',EUR:'\u20AC',GBP:'\u00A3',NZD:'NZ$',CAD:'CA$'};
+  function fmt(aud,cur){
+    var v=Math.round(aud*RATES[cur]);
+    return (cur==='AUD'?'':'\u2248')+SYMBOLS[cur]+v.toLocaleString('en-AU');
+  }
+  // Wrap every visible $ price in the page body, storing its AUD amount.
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!/\$[0-9]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p||/^(SCRIPT|STYLE|SELECT|OPTION|TEXTAREA)$/.test(p.nodeName))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(node){
+    var parts=node.nodeValue.split(/(\$[0-9][0-9,]*(?:\.[0-9]+)?)/g);
+    if(parts.length<2)return;
+    var frag=document.createDocumentFragment();
+    parts.forEach(function(part){
+      var m=part.match(/^\$([0-9][0-9,]*(?:\.[0-9]+)?)$/);
+      if(m){
+        var s=document.createElement('span');
+        s.className='curr-price';
+        s.setAttribute('data-aud',m[1].replace(/,/g,''));
+        s.textContent=part;
+        frag.appendChild(s);
+      }else if(part){frag.appendChild(document.createTextNode(part));}
+    });
+    node.parentNode.replaceChild(frag,node);
+  });
+  // Selector in the header.
+  var wrap=document.createElement('label');
+  wrap.className='currency-switcher';
+  wrap.innerHTML='Currency <select id="currency-select" aria-label="Currency">' +
+    '<option value="AUD">AUD $</option><option value="USD">USD US$</option>' +
+    '<option value="EUR">EUR \u20AC</option><option value="GBP">GBP \u00A3</option>' +
+    '<option value="NZD">NZD NZ$</option><option value="CAD">CAD CA$</option></select>';
+  var header=document.querySelector('header');
+  if(header)header.appendChild(wrap);
+  var note=document.createElement('p');
+  note.className='currency-note';
+  note.textContent='Prices are in AUD. Other currencies are converted at live exchange rates and are approximate. AUD is the actual price charged.';
+  if(header&&header.parentNode)header.parentNode.insertBefore(note,header.nextSibling);
+  if(header&&getComputedStyle(header).position==='absolute')note.style.marginTop=(header.offsetHeight+6)+'px';
+  var select=wrap.querySelector('select');
+  function apply(cur){
+    if(!RATES[cur])cur='AUD';
+    document.querySelectorAll('.curr-price').forEach(function(el){
+      el.textContent=fmt(parseFloat(el.getAttribute('data-aud')),cur);
+    });
+    select.value=cur;
+    try{localStorage.setItem('988-currency',cur);}catch(e){}
+  }
+  select.addEventListener('change',function(){apply(select.value);});
+  var saved='AUD';
+  try{saved=localStorage.getItem('988-currency')||'AUD';}catch(e){}
+  apply(saved);
+  // Live exchange rates, free, no key. Falls back to the rates above if this fails.
+  fetch('https://api.frankfurter.dev/v1/latest?base=AUD&symbols=USD,EUR,GBP,NZD,CAD')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      if(!d||!d.rates)throw new Error('no rates');
+      ['USD','EUR','GBP','NZD','CAD'].forEach(function(c){
+        if(typeof d.rates[c]==='number'&&d.rates[c]>0)RATES[c]=d.rates[c];
+      });
+      apply(select.value);
+      if(d.date)note.textContent='Prices are in AUD. Other currencies are converted at live exchange rates ('+d.date+') and are approximate. AUD is the actual price charged.';
+    })
+    .catch(function(){/* keep fallback rates */});
+})();
+</script>
 </body>
 </html>
